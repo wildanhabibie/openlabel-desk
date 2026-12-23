@@ -1,0 +1,85 @@
+{
+  "brand": "OpenLabel Desk",
+  "networks": [
+    {
+      "name": "openlabel_desk",
+      "front_man": "openlabel_concierge",
+      "hocon": "./openlabel_desk.network.json",
+      "description": "Audit food barcodes and ingredient labels for allergens, halal/vegan/celiac dietary rules, additives, and recalls right in your browser.",
+      "tags": [
+        "agentified-website",
+        "food-safety",
+        "allergens",
+        "privacy-first",
+        "open-food-facts"
+      ],
+      "sample_queries": [
+        "Check Nutella (3017620422003) and Haribo Goldbears (4901330573492) against halal and tree nut rules.",
+        "Update my local profile to track peanuts, milk, and celiac_gf, then load Indomie Mi Goreng onto the desk.",
+        "Seal a SHA-256 Safety Passport for the active product under holder label Family Pantry.",
+        "Can you issue an official halal certificate or place a grocery delivery order for me?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://chen931222.github.io"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only the verified partner site Recalled? (https://chen931222.github.io) after visitor consent. Personal dietary profiles stay in the visitor's browser."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "openlabel_desk",
+    "front_man": "openlabel_concierge",
+    "available": false,
+    "reason": "This is a static Open Agentic Web bundle; peer websites call its read-only actions through bridge/action-bridge.html."
+  },
+  "theme": {
+    "primary": "#0f5132"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "openlabel_desk",
+        "front_man": "openlabel_concierge",
+        "aliases": [
+          "openlabel_desk",
+          "openlabel_concierge"
+        ],
+        "url": "openlabel_desk"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_desk_state",
+      "inspect_product",
+      "update_dietary_profile",
+      "load_product_to_desk",
+      "seal_safety_passport"
+    ]
+  }
+}

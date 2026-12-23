@@ -1,0 +1,76 @@
+# OpenLabel Desk
+
+**Privacy-first food label, allergen, halal/dietary, additive, and recall safety desk built for the Open Agentic Web (MVP Profile 0.3).**
+
+Built by **Muhammad Wildan Habibie** (Apache-2.0) — featuring **Pixel Hound**, our deterministic label-sniffing mascot.
+
+Live site (GitHub Pages): `https://wildanhabibie.github.io/openlabel-desk/`  
+Network URL: `https://wildanhabibie.github.io/openlabel-desk/openlabel_desk`
+
+## What It Does
+
+1. **Zero-Key Deterministic Workbench (Instant Use):**
+   - Inspect 10 verified real-world food products (including global & Southeast Asian staples like Nutella, Indomie Mi Goreng, Oatly, Milo, Haribo) OR enter any EAN/UPC barcode to query the live **Open Food Facts API v2** + **U.S. openFDA Food Enforcement Recalls** directly from the browser.
+   - Or paste any raw ingredient list and trace declaration from physical packaging.
+   - Deterministic JavaScript rules (`js/label-engine.js`) — never the LLM — assign verdicts (`CONFLICT_DETECTED`, `CAUTION_TRACES`, `NO_CONFLICT_FOUND`, `INSUFFICIENT_DATA`) and quote exact verbatim matched tokens for 10 major allergens, 7 dietary frameworks (including Halal Screening, Vegan, Vegetarian, Strict Gluten-Free/Celiac, Low-Sodium, Low-Sugar, and Infant/Pregnancy Caution), and 11 E-number additive advisories.
+2. **Browser-Local Privacy:**
+   - Your personal allergy toggles and optional household note stay strictly in your browser.
+   - Peer calls never receive your personal health details or household note.
+3. **Explicit Confirmation Gate + Web Crypto SHA-256 Safety Passports:**
+   - Sealing a Safety Passport (`seal_safety_passport`) is marked `irreversible` and protected by a read-only check (`checkSealPassport`), monotonic `stateVersion` verification, and an explicit confirmation dialog before appending a Web Crypto SHA-256 hash-chained receipt.
+   - Includes 1-click tamper verification and JSON export.
+4. **2-Agent Open Agentic Web Network + Peer Linking:**
+   - `openlabel_concierge` (front agent) + `passport_sealer` (specialist owning the irreversible passport seal).
+   - Connected to verified live peer [**Recalled?**](https://chen931222.github.io/recalled/) (`https://chen931222.github.io/recalled/recall_check`) after an explicit visitor consent card for baby and kids gear recall lookups.
+   - Callable by **any** peer Open Agentic Website through `bridge/action-bridge.html` and `bridge/bridge-actions.js`, sharing two public read-only actions (`get_desk_state`, `inspect_product`) with `callerOrigins: ["*"]` and zero access to visitor private data.
+5. **Reusable Open-Source Community Widget (`<openlabel-badge>`):**
+   - Drop-in zero-dependency Web Component (`js/openlabel-badge.js`) that any grocery store, recipe blog, or cafeteria page can embed with two lines of HTML and zero API keys:
+     ```html
+     <script type="module" src="https://wildanhabibie.github.io/openlabel-desk/js/openlabel-badge.js"></script>
+     <openlabel-badge barcode="3017620422003" allergens="peanuts,tree_nuts" diets="halal"></openlabel-badge>
+     ```
+
+## Data & Privacy Notice
+
+- The deterministic workbench runs entirely in your browser (with optional live CORS lookups to Open Food Facts and openFDA when auditing unknown barcodes).
+- When you use the optional AI Assistant, your chat messages and the page data the assistant reads are sent only to the LLM provider you configure in **⚙ AI model settings** (Mozilla Otari, OpenRouter, OpenAI, or any CORS-enabled OpenAI-compatible provider). Your API key stays in your browser and is never sent to peer websites.
+- If you test with your own key on `localhost` / `127.0.0.1`, use a key with a low spending limit, then select **Delete setup** under **Advanced settings (optional)** and close the tab when finished.
+
+## Linked Peer Site
+
+- **Recalled?** (`https://chen931222.github.io/recalled/`, network `https://chen931222.github.io/recalled/recall_check`): checked with `check_partner.mjs` and allowed in `agent-manifest.json` under `allowed_peers`. When another agentic site calls OpenLabel Desk and our assistant asks Recalled?, that calling site's visitor also sees a consent card before Recalled? is contacted.
+
+## File Layout
+
+- `index.html`, `styles.css`, `script.js` — Main workbench UI and shared `App.page` controller
+- `js/catalog.js` — Verified product catalog, allergen/dietary rules, additive advisories, and reference recalls
+- `js/label-engine.js` — Pure deterministic audit engine + Web Crypto SHA-256 hash-chained passport module
+- `js/openlabel-badge.js` — Reusable zero-dependency `<openlabel-badge>` Web Component
+- `site-actions.js` — Registers 5 `local-only` site actions (`get_desk_state`, `inspect_product`, `update_dietary_profile`, `load_product_to_desk`, `seal_safety_passport`)
+- `site.js` — Boots the browser runtime and custom confirmation dialog
+- `openlabel_desk.hocon` — Source of truth for the 2-agent Neuro SAN network
+- `openlabel_desk.network.json`, `agent-mcp.json`, `.well-known/` — Generated by `build_network.mjs`
+- `bridge/bridge-actions.js` — Public read-only actions shared with peer agentic sites
+- `bridge/action-bridge.html`, `bridge/agent-manifest.json` — Generated action bridge files
+- `runtime/` — Official Open Agentic Web browser runtime (copied unchanged)
+- `tests/openlabel.test.mjs` — Node 22 automated test suite
+
+## Run & Test Locally
+
+Requires **Node.js 22+**.
+
+```bash
+# Run unit & scripted-agent tests
+node --test "tests/*.test.mjs"
+
+# Serve locally with CORS headers (using cognizant-ai-labs/agentic-web serve_site.mjs)
+node path/to/agentic-web/skills/agentify-website/scripts/serve_site.mjs . --port 8080
+
+# Validate generated files and Stage 1 conformance
+node path/to/agentic-web/skills/agentify-website/scripts/build_network.mjs openlabel_desk.hocon --manifest agent-manifest.json --check
+node path/to/agentic-web/conformance/check_site.mjs http://127.0.0.1:8080/ --local-site
+```
+
+## License
+
+Apache-2.0 — see [LICENSE](./LICENSE).

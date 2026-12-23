@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "openlabel_desk",
+  "front_man": "openlabel_concierge",
+  "available": false,
+  "reason": "This is a static Open Agentic Web bundle; peer websites call its read-only actions through bridge/action-bridge.html."
+}

@@ -1,0 +1,401 @@
+/**
+ * Verified reference food product catalog, allergen lexicons, dietary frameworks,
+ * additive advisories, and sample recall notices for OpenLabel Desk.
+ *
+ * Pure ES module with zero DOM dependencies so the main page, action bridge,
+ * reusable Web Component, and Node test suite share one source of truth.
+ */
+
+export const ALLERGEN_RULES = [
+  {
+    id: "peanuts",
+    label: "Peanuts",
+    keywords: ["peanut", "peanuts", "arachis", "groundnut", "kacang tanah"],
+  },
+  {
+    id: "tree_nuts",
+    label: "Tree Nuts",
+    keywords: [
+      "hazelnut", "hazelnuts", "almond", "almonds", "walnut", "walnuts",
+      "cashew", "cashews", "pistachio", "pecan", "macadamia", "brazil nut",
+      "pine nut", "tree nut", "tree nuts", "kacang mede",
+    ],
+  },
+  {
+    id: "milk",
+    label: "Milk / Dairy",
+    keywords: [
+      "milk", "skimmed milk", "skim milk", "whole milk", "whey", "casein",
+      "lactose", "butter", "cream", "cheese", "yogurt", "milkfat", "dairy",
+      "susu", "bubuk whey",
+    ],
+  },
+  {
+    id: "eggs",
+    label: "Eggs",
+    keywords: ["egg", "eggs", "egg white", "egg yolk", "albumin", "lysozyme", "telur"],
+  },
+  {
+    id: "gluten",
+    label: "Gluten / Wheat",
+    keywords: [
+      "wheat", "wheat flour", "barley", "rye", "malt", "barley malt",
+      "gluten", "spelt", "kamut", "semolina", "durum", "tepung terigu",
+    ],
+  },
+  {
+    id: "soy",
+    label: "Soy",
+    keywords: [
+      "soy", "soya", "soybean", "soybeans", "soy lecithin", "soya lecithin",
+      "lecithin (soy)", "lecithins (soya)", "tofu", "edamame", "kedelai",
+      "kecap",
+    ],
+  },
+  {
+    id: "sesame",
+    label: "Sesame",
+    keywords: ["sesame", "tahini", "sesame oil", "sesame seed", "wijen"],
+  },
+  {
+    id: "fish",
+    label: "Fish",
+    keywords: ["fish", "anchovy", "anchovies", "salmon", "tuna", "cod", "bonito", "ikan"],
+  },
+  {
+    id: "shellfish",
+    label: "Crustacean Shellfish",
+    keywords: ["shrimp", "prawn", "crab", "lobster", "krill", "shellfish", "udang", "kepiting"],
+  },
+  {
+    id: "sulfites",
+    label: "Sulfites",
+    keywords: [
+      "sulfite", "sulfites", "sulphite", "sulphites", "sulfur dioxide",
+      "sodium metabisulfite", "e220", "e221", "e222", "e223", "e224",
+    ],
+  },
+];
+
+export const DIET_RULES = [
+  {
+    id: "halal",
+    label: "Halal Screening",
+    description: "Flags pork/porcine derivatives, alcohol/ethanol, carmine (E120), and unspecified gelatin/rennet/L-cysteine.",
+    hardConflictKeywords: [
+      "pork", "lard", "bacon", "ham", "porcine", "gelatin (pork)",
+      "alcohol", "ethanol", "wine", "rum", "beer", "mirin", "sake",
+      "carmine", "cochineal", "e120", "babi",
+    ],
+    cautionKeywords: [
+      "gelatin", "gelatine", "rennet", "whey", "l-cysteine", "e920",
+      "e471", "mono- and diglycerides", "natural flavoring", "shortening",
+      "lecithin", "glycerin", "glycerine",
+    ],
+  },
+  {
+    id: "vegan",
+    label: "Vegan",
+    description: "Flags dairy, eggs, meat, fish, shellfish, honey, gelatin, carmine, and animal-derived additives.",
+    hardConflictKeywords: [
+      "milk", "whey", "casein", "butter", "cream", "cheese", "lactose",
+      "egg", "eggs", "honey", "gelatin", "gelatine", "pork", "beef",
+      "chicken", "fish", "shrimp", "carmine", "e120", "beeswax", "e901",
+      "shellac", "e904", "susu", "telur", "madu", "ayam", "sapi",
+    ],
+    cautionKeywords: [
+      "e471", "mono- and diglycerides", "natural flavoring", "vitamin d3",
+      "sugar", "l-cysteine", "e920",
+    ],
+  },
+  {
+    id: "vegetarian",
+    label: "Vegetarian",
+    description: "Flags meat, poultry, fish, shellfish, gelatin, lard, and carmine.",
+    hardConflictKeywords: [
+      "pork", "lard", "bacon", "ham", "beef", "chicken", "poultry",
+      "fish", "anchovy", "shrimp", "prawn", "crab", "gelatin", "gelatine",
+      "carmine", "e120", "ayam", "sapi", "ikan", "udang", "babi",
+    ],
+    cautionKeywords: ["rennet", "whey", "e471", "natural flavoring"],
+  },
+  {
+    id: "celiac_gf",
+    label: "Strict Gluten-Free (Celiac)",
+    description: "Flags wheat, barley, rye, malt, gluten, and uncertified oats.",
+    hardConflictKeywords: [
+      "wheat", "wheat flour", "barley", "barley malt", "rye", "malt",
+      "gluten", "spelt", "semolina", "durum", "tepung terigu",
+    ],
+    cautionKeywords: ["oats", "oat", "oat base", "yeast extract", "soy sauce", "kecap"],
+  },
+  {
+    id: "low_sodium",
+    label: "Low Sodium (<= 400 mg/100g)",
+    description: "Flags high-sodium nutrition facts (> 400 mg sodium or > 1.0 g salt per 100g) and heavy sodium additives.",
+    hardConflictKeywords: [],
+    cautionKeywords: ["monosodium glutamate", "e621", "msg", "sodium benzoate", "e211"],
+    maxSodiumMgPer100g: 400,
+  },
+  {
+    id: "low_sugar",
+    label: "Low Sugar (<= 10 g/100g)",
+    description: "Flags products above 10 g total sugar per 100g or syrups as primary sweeteners.",
+    hardConflictKeywords: [],
+    cautionKeywords: [
+      "high fructose corn syrup", "glucose-fructose syrup", "corn syrup",
+      "invert sugar", "maltodextrin",
+    ],
+    maxSugarGPer100g: 10,
+  },
+  {
+    id: "infant_caution",
+    label: "Infant & Pregnancy Caution",
+    description: "Flags honey (<12 mo risk), caffeine, synthetic azo dyes (E102/E110/E129), benzoates, and nitrites.",
+    hardConflictKeywords: [
+      "honey", "madu", "caffeine", "guarana", "taurine", "unpasteurized",
+      "raw milk", "alcohol", "ethanol", "sodium nitrite", "e250",
+    ],
+    cautionKeywords: [
+      "e102", "tartrazine", "e110", "sunset yellow", "e129", "allura red",
+      "e211", "sodium benzoate", "aspartame", "e951", "acesulfame",
+    ],
+  },
+];
+
+export const ADDITIVE_ADVISORIES = [
+  {
+    code: "E102",
+    names: ["e102", "tartrazine", "yellow 5", "fd&c yellow no. 5"],
+    severity: "caution",
+    note: "Synthetic azo dye; EU requires a warning label regarding activity and attention in children.",
+  },
+  {
+    code: "E110",
+    names: ["e110", "sunset yellow", "yellow 6"],
+    severity: "caution",
+    note: "Synthetic azo dye; EU requires a warning label regarding activity and attention in children.",
+  },
+  {
+    code: "E120",
+    names: ["e120", "carmine", "cochineal"],
+    severity: "conflict",
+    note: "Insect-derived red colorant; not vegan/vegetarian and flagged in many halal standards.",
+  },
+  {
+    code: "E129",
+    names: ["e129", "allura red", "red 40"],
+    severity: "caution",
+    note: "Synthetic azo colorant; EU requires an activity/attention warning for children.",
+  },
+  {
+    code: "E211",
+    names: ["e211", "sodium benzoate"],
+    severity: "caution",
+    note: "Preservative; can form trace benzene when combined with ascorbic acid under heat/light.",
+  },
+  {
+    code: "E250",
+    names: ["e250", "sodium nitrite"],
+    severity: "conflict",
+    note: "Curing preservative linked to nitrosamine formation under high-heat cooking.",
+  },
+  {
+    code: "E322",
+    names: ["e322", "soy lecithin", "soya lecithin", "lecithins (soya)", "lecithin (soy)", "lecithin"],
+    severity: "info",
+    note: "Emulsifier commonly derived from soy or sunflower; verify plant source if soy-allergic.",
+  },
+  {
+    code: "E471",
+    names: ["e471", "mono- and diglycerides", "mono and diglycerides"],
+    severity: "caution",
+    note: "Emulsifier that may be plant- or animal-derived unless certified vegan/halal.",
+  },
+  {
+    code: "E500",
+    names: ["e500", "sodium bicarbonate", "sodium carbonates", "baking soda"],
+    severity: "info",
+    note: "Standard leavening agent (baking soda); widely considered low concern.",
+  },
+  {
+    code: "E621",
+    names: ["e621", "monosodium glutamate", "msg"],
+    severity: "info",
+    note: "Flavor enhancer contributing sodium; safe for general population per FDA/EFSA.",
+  },
+  {
+    code: "E627/E631",
+    names: ["e627", "e631", "disodium guanylate", "disodium inosinate"],
+    severity: "info",
+    note: "Umami flavor enhancers; source may be plant fermentation or fish/meat unless certified.",
+  },
+];
+
+export const VERIFIED_PRODUCTS = [
+  {
+    barcode: "3017620422003",
+    productName: "Nutella Hazelnut Spread with Cocoa",
+    brand: "Ferrero",
+    region: "Global / EU / Indonesia",
+    category: "Sweet spreads",
+    ingredientsText: "Sugar, palm oil, hazelnuts (13%), skimmed milk powder (8.7%), fat-reduced cocoa (7.4%), emulsifier: lecithins (soya), vanillin.",
+    tracesText: "May contain traces of other tree nuts.",
+    novaGroup: 4,
+    nutriScore: "E",
+    nutriments: { energyKcal100g: 539, sugarG100g: 56.3, sodiumMg100g: 42, saturatedFatG100g: 10.6 },
+    source: "Verified reference catalog (Open Food Facts barcode 3017620422003)",
+  },
+  {
+    barcode: "089686010947",
+    productName: "Indomie Mi Goreng Original Instant Noodles",
+    brand: "Indofood",
+    region: "Indonesia / Global",
+    category: "Instant noodles",
+    ingredientsText: "Noodles: wheat flour, refined palm oil, salt, sodium tripolyphosphate, potassium carbonate, sodium carbonate (E500), guar gum, riboflavin. Seasoning powder: sugar, salt, monosodium glutamate (E621), garlic powder, onion powder, yeast extract, pepper, disodium inosinate (E631), disodium guanylate (E627). Sweet soy sauce: sugar, water, salt, wheat, soybean. Seasoning oil: refined palm oil, onion. Fried onion.",
+    tracesText: "Contains wheat and soy. Manufactured on equipment that also processes peanut, sesame, egg, and milk.",
+    novaGroup: 4,
+    nutriScore: "D",
+    nutriments: { energyKcal100g: 465, sugarG100g: 7.5, sodiumMg100g: 1180, saturatedFatG100g: 9.2 },
+    source: "Verified reference catalog (Open Food Facts barcode 089686010947)",
+  },
+  {
+    barcode: "7394376616501",
+    productName: "Oatly Oat Drink Barista Edition",
+    brand: "Oatly",
+    region: "EU / US / Asia",
+    category: "Plant-based beverages",
+    ingredientsText: "Oat base (water, oats 10%), rapeseed oil, acidity regulator (dipotassium phosphate), calcium carbonate, salt, vitamins (D2, riboflavin, B12), potassium iodide.",
+    tracesText: "Oats may contain trace gluten unless explicitly labeled certified gluten-free in your market.",
+    novaGroup: 3,
+    nutriScore: "B",
+    nutriments: { energyKcal100g: 59, sugarG100g: 4.1, sodiumMg100g: 40, saturatedFatG100g: 0.3 },
+    source: "Verified reference catalog (Open Food Facts barcode 7394376616501)",
+  },
+  {
+    barcode: "8000500310427",
+    productName: "Kinder Bueno Milk Chocolate & Hazelnut Cream",
+    brand: "Ferrero",
+    region: "Global",
+    category: "Chocolate wafers",
+    ingredientsText: "Milk chocolate 31.5% (sugar, cocoa butter, cocoa mass, skimmed milk powder, anhydrous milkfat, emulsifier: lecithins (soya), vanillin), sugar, palm oil, wheat flour, hazelnuts (10.5%), skimmed milk powder, milk powder, dark chocolate, fat-reduced cocoa, emulsifier: lecithins (soya), raising agents (sodium bicarbonate E500, ammonium bicarbonate), salt, vanillin.",
+    tracesText: "Contains milk, hazelnuts, wheat (gluten), soy.",
+    novaGroup: 4,
+    nutriScore: "E",
+    nutriments: { energyKcal100g: 572, sugarG100g: 41.2, sodiumMg100g: 108, saturatedFatG100g: 17.3 },
+    source: "Verified reference catalog (Open Food Facts barcode 8000500310427)",
+  },
+  {
+    barcode: "0037600110754",
+    productName: "Skippy Creamy Peanut Butter",
+    brand: "Hormel / Skippy",
+    region: "US / Global",
+    category: "Nut butters",
+    ingredientsText: "Roasted peanuts, sugar, hydrogenated vegetable oil (cottonseed, soybean and rapeseed oil) to prevent separation, salt.",
+    tracesText: "Contains peanuts.",
+    novaGroup: 3,
+    nutriScore: "C",
+    nutriments: { energyKcal100g: 594, sugarG100g: 9.4, sodiumMg100g: 469, saturatedFatG100g: 9.4 },
+    source: "Verified reference catalog (Open Food Facts barcode 0037600110754)",
+  },
+  {
+    barcode: "9556001129406",
+    productName: "Milo Activ-Go Chocolate Malt Drink Powder",
+    brand: "Nestle",
+    region: "Southeast Asia / Indonesia / Malaysia",
+    category: "Malt chocolate beverages",
+    ingredientsText: "Extract of malted barley and starch, skimmed milk powder (cow's milk), sugar, cocoa, palm olein, minerals (dicalcium phosphate, disodium phosphate, ferric pyrophosphate), vitamins (C, B3, D, B6, B2, B12), vanillin.",
+    tracesText: "Contains gluten (barley) and milk. May contain traces of soy.",
+    novaGroup: 4,
+    nutriScore: "C",
+    nutriments: { energyKcal100g: 413, sugarG100g: 39.5, sodiumMg100g: 135, saturatedFatG100g: 3.4 },
+    source: "Verified reference catalog (Open Food Facts barcode 9556001129406)",
+  },
+  {
+    barcode: "7622210449283",
+    productName: "Oreo Original Vanilla Creme Cookies",
+    brand: "Mondelez",
+    region: "Global",
+    category: "Biscuits",
+    ingredientsText: "Wheat flour, sugar, palm oil, rapeseed oil, fat-reduced cocoa powder 4.3%, wheat starch, glucose-fructose syrup, raising agents (ammonium carbonates, potassium carbonates, sodium carbonates E500), salt, emulsifier (soya lecithins), acidity regulator (sodium hydroxide), flavoring.",
+    tracesText: "May contain milk.",
+    novaGroup: 4,
+    nutriScore: "D",
+    nutriments: { energyKcal100g: 474, sugarG100g: 38.0, sodiumMg100g: 292, saturatedFatG100g: 5.2 },
+    source: "Verified reference catalog (Open Food Facts barcode 7622210449283)",
+  },
+  {
+    barcode: "0028400090858",
+    productName: "Lay's Classic Potato Chips",
+    brand: "Frito-Lay",
+    region: "US / Global",
+    category: "Salty snacks",
+    ingredientsText: "Potatoes, vegetable oil (canola, corn, soybean, and/or sunflower oil), and salt.",
+    tracesText: "None declared on standard U.S. label; verify regional factory line.",
+    novaGroup: 3,
+    nutriScore: "C",
+    nutriments: { energyKcal100g: 536, sugarG100g: 0.7, sodiumMg100g: 607, saturatedFatG100g: 5.4 },
+    source: "Verified reference catalog (Open Food Facts barcode 0028400090858)",
+  },
+  {
+    barcode: "4901330573492",
+    productName: "Haribo Goldbears Gummy Candy (Standard EU Formula)",
+    brand: "Haribo",
+    region: "EU / US",
+    category: "Gummy confectionery",
+    ingredientsText: "Glucose syrup, sugar, gelatin (pork), dextrose, fruit juice from concentrate (apple, strawberry, raspberry, orange, lemon, pineapple), citric acid, fruit and plant concentrates, sunflower oil, flavoring, glazing agent: beeswax (E901).",
+    tracesText: "May contain traces of milk and wheat.",
+    novaGroup: 4,
+    nutriScore: "D",
+    nutriments: { energyKcal100g: 343, sugarG100g: 46.0, sodiumMg100g: 28, saturatedFatG100g: 0.1 },
+    source: "Verified reference catalog (Haribo standard pork-gelatin formula; note halal-certified Turkish beef-gelatin editions exist separately)",
+  },
+  {
+    barcode: "8888077101018",
+    productName: "Strawberry Frosting & Sprinkle Snack Pack (Demo Recall & Dye Sample)",
+    brand: "HarborSweet Demo Bakery",
+    region: "Demo Reference / FDA Recall Scenario",
+    category: "Baked snacks",
+    ingredientsText: "Wheat flour, sugar, palm oil, strawberry flavor, carmine (E120), allura red (E129), sodium benzoate (E211), mono- and diglycerides (E471), honey, egg white powder, milk solids.",
+    tracesText: "May contain peanuts, tree nuts, and sesame.",
+    novaGroup: 4,
+    nutriScore: "E",
+    nutriments: { energyKcal100g: 495, sugarG100g: 44.0, sodiumMg100g: 430, saturatedFatG100g: 11.0 },
+    source: "OpenLabel Desk reference test sample (triggers multi-allergen, halal, vegan, infant, additive, and recall checks)",
+  },
+];
+
+export const REFERENCE_RECALLS = [
+  {
+    recallId: "REF-FDA-2026-041",
+    matchKeywords: ["harborsweet", "strawberry frosting", "8888077101018"],
+    productDescription: "HarborSweet Demo Bakery Strawberry Frosting & Sprinkle Snack Pack (Lot 26-A)",
+    reason: "Undeclared peanut and sesame allergen cross-contact on packaging line (reference test notice).",
+    classification: "Class I",
+    reportDate: "2026-11-18",
+    source: "OpenLabel Desk reference recall dataset (demo verification entry)",
+    url: "https://api.fda.gov/food/enforcement.json",
+  },
+];
+
+export const SITE_INFO = {
+  name: "OpenLabel Desk",
+  tagline: "Privacy-first food label, allergen, halal/dietary & recall safety desk for the Open Agentic Web.",
+  author: "Muhammad Wildan Habibie",
+  mascotName: "Pixel Hound",
+  partnerSites: [
+    {
+      name: "Recalled?",
+      url: "https://chen931222.github.io/recalled/",
+      networkUrl: "https://chen931222.github.io/recalled/recall_check",
+      purpose: "Checks U.S. CPSC and Health Canada recall notices for baby and kids gear (strollers, cribs, car seats, high chairs, baby toys).",
+    },
+  ],
+  unsupportedFeatures: [
+    "Medical diagnosis, allergy testing, or personalized clinical nutrition prescriptions",
+    "Official halal, kosher, or gluten-free certification issuance (screening is informational only)",
+    "Purchasing groceries, placing store orders, or processing payments",
+    "Scanning physical camera barcodes on unsupported browsers without typing/pasting the digits",
+    "Checking non-food baby gear recalls locally (ask our partner Recalled? instead)",
+  ],
+};

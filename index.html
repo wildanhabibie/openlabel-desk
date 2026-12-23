@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OpenLabel Desk — Privacy-First Food Label &amp; Allergen Auditor</title>
+  <meta name="description" content="Open Agentic Website for deterministic food barcode, ingredient, allergen, halal/dietary, additive, and recall auditing in your browser.">
+  <link rel="agent-manifest" href="./agent-manifest.json">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/openlabel-badge.js"></script>
+  <script type="module" src="script.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand-group">
+        <!-- Original Pixel Hound SVG mascot (16x16 crisp pixel grid) -->
+        <svg class="pixel-hound" viewBox="0 0 16 16" width="44" height="44" shape-rendering="crispEdges" role="img" aria-label="Pixel Hound mascot">
+          <rect width="16" height="16" rx="3" fill="#e8f3ec"/>
+          <!-- Ears -->
+          <rect x="2" y="2" width="2" height="4" fill="#9a5b25"/>
+          <rect x="12" y="2" width="2" height="4" fill="#9a5b25"/>
+          <!-- Head -->
+          <rect x="4" y="3" width="8" height="7" fill="#d99142"/>
+          <rect x="3" y="5" width="10" height="5" fill="#d99142"/>
+          <!-- Snout / cheeks -->
+          <rect x="5" y="7" width="6" height="4" fill="#f7e3c3"/>
+          <!-- Eyes -->
+          <rect x="5" y="5" width="1" height="2" fill="#14211a"/>
+          <rect x="10" y="5" width="1" height="2" fill="#14211a"/>
+          <!-- Nose & smile -->
+          <rect x="7" y="7" width="2" height="1" fill="#14211a"/>
+          <rect x="6" y="9" width="1" height="1" fill="#8b4513"/>
+          <rect x="9" y="9" width="1" height="1" fill="#8b4513"/>
+          <rect x="7" y="9" width="2" height="1" fill="#e06666"/>
+          <!-- Emerald lab collar & tag -->
+          <rect x="4" y="11" width="8" height="2" fill="#0f5132"/>
+          <rect x="7" y="12" width="2" height="2" fill="#f59e0b"/>
+        </svg>
+        <div>
+          <span class="brand-name">OpenLabel Desk</span>
+          <span class="brand-tag">Open Agentic Web · MVP 0.3</span>
+        </div>
+      </div>
+      <nav class="topnav" aria-label="Primary sections">
+        <a href="#workbench">Workbench</a>
+        <a href="#passports">Passports</a>
+        <a href="#assistant">AI Assistant</a>
+        <a href="#embed">Embed Badge</a>
+        <span id="state-version-badge" class="version-pill">State v1</span>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">ZERO-KEY DETERMINISTIC AUDITOR + BYOK MULTI-AGENT RUNTIME</p>
+        <h1 id="hero-title">Sniff out hidden allergens, dietary conflicts, additives &amp; recalls — privately in your browser.</h1>
+        <p class="hero-lead">
+          OpenLabel Desk runs deterministic code over live <strong>Open Food Facts</strong> barcodes,
+          <strong>openFDA</strong> recall records, and pasted ingredient lists. Your dietary profile stays strictly
+          in your browser, and any peer agentic website can query our public read-only action bridge.
+        </p>
+        <div class="hound-callout">
+          <svg class="pixel-hound-sm" viewBox="0 0 16 16" width="32" height="32" shape-rendering="crispEdges" aria-hidden="true">
+            <rect width="16" height="16" rx="3" fill="#0f5132"/>
+            <rect x="2" y="2" width="2" height="4" fill="#9a5b25"/>
+            <rect x="12" y="2" width="2" height="4" fill="#9a5b25"/>
+            <rect x="4" y="3" width="8" height="7" fill="#d99142"/>
+            <rect x="3" y="5" width="10" height="5" fill="#d99142"/>
+            <rect x="5" y="7" width="6" height="4" fill="#f7e3c3"/>
+            <rect x="5" y="5" width="1" height="2" fill="#14211a"/>
+            <rect x="10" y="5" width="1" height="2" fill="#14211a"/>
+            <rect x="7" y="7" width="2" height="1" fill="#14211a"/>
+            <rect x="7" y="9" width="2" height="1" fill="#e06666"/>
+            <rect x="4" y="11" width="8" height="2" fill="#10b981"/>
+            <rect x="7" y="12" width="2" height="2" fill="#fbbf24"/>
+          </svg>
+          <p id="hound-speech" role="status">Sniffing active label…</p>
+        </div>
+      </div>
+      <aside class="hero-trust-card" aria-label="Privacy and architecture guarantees">
+        <h2>How OpenLabel Desk protects you</h2>
+        <ul>
+          <li><strong>Code decides, LLM explains:</strong> Verdicts and verbatim ingredient quotes come strictly from deterministic JS rules.</li>
+          <li><strong>Browser-local privacy:</strong> Allergies and household notes never leave your browser to partner websites.</li>
+          <li><strong>Explicit confirmation gate:</strong> Sealing a SHA-256 Safety Passport always opens a confirmation dialog first.</li>
+          <li><strong>Interoperable peer bridge:</strong> Shares public read-only barcode &amp; ingredient checks with any Open Agentic Website.</li>
+        </ul>
+      </aside>
+    </section>
+
+    <section id="profile" class="panel" aria-labelledby="profile-heading">
+      <div class="panel-head">
+        <div>
+          <h2 id="profile-heading">1. Private Browser-Local Dietary Profile</h2>
+          <p class="panel-sub">Select allergens and dietary frameworks to screen against. Changes re-audit immediately with zero API key.</p>
+        </div>
+        <span class="privacy-badge">Local-Only Vault</span>
+      </div>
+
+      <div class="profile-grid">
+        <div>
+          <h3 class="sub-label">Major Allergens</h3>
+          <div id="allergen-toggles" class="toggle-wrap"></div>
+        </div>
+        <div>
+          <h3 class="sub-label">Dietary &amp; Safety Frameworks</h3>
+          <div id="diet-toggles" class="toggle-wrap"></div>
+        </div>
+      </div>
+
+      <div class="private-note-row">
+        <label for="private-note-input">Private household note (kept strictly in browser memory — never sent to peer sites or external endpoints)</label>
+        <input id="private-note-input" type="text" maxlength="160" placeholder="Example: Severe tree-nut allergy for youngest child; avoid uncertified gelatin">
+      </div>
+    </section>
+
+    <section id="workbench" class="panel" aria-labelledby="workbench-heading">
+      <div class="panel-head">
+        <div>
+          <h2 id="workbench-heading">2. Live Barcode &amp; Ingredient Safety Workbench</h2>
+          <p class="panel-sub">Pick a verified sample product, enter any global barcode (live Open Food Facts API v2), or paste a raw ingredient list.</p>
+        </div>
+      </div>
+
+      <div class="sample-section">
+        <span class="sub-label">Quick-test verified products (1 click):</span>
+        <div id="sample-products-grid" class="sample-grid"></div>
+      </div>
+
+      <form id="lookup-form" class="lookup-form" novalidate>
+        <div class="form-row">
+          <div class="field">
+            <label for="barcode-input">Barcode (EAN/UPC) or Product Name</label>
+            <input id="barcode-input" name="barcode" type="text" maxlength="32" value="3017620422003" placeholder="e.g. 3017620422003 or 089686010947">
+          </div>
+          <div class="field">
+            <label for="custom-name-input">Custom Product Label (optional)</label>
+            <input id="custom-name-input" name="productName" type="text" maxlength="120" placeholder="e.g. Imported Biscuit Pack">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="ingredients-input">Or paste raw ingredient list directly</label>
+            <textarea id="ingredients-input" name="ingredientsText" rows="3" maxlength="4000" placeholder="Leave blank to look up the barcode above, or paste exact ingredients from any package..."></textarea>
+          </div>
+          <div class="field">
+            <label for="traces-input">Allergen / traces advisory line (optional)</label>
+            <textarea id="traces-input" name="tracesText" rows="3" maxlength="1000" placeholder="e.g. May contain traces of peanuts, sesame, and milk."></textarea>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button id="lookup-submit" type="submit" class="btn-primary">Audit Product / Label</button>
+          <p id="lookup-error" class="error-text" role="alert"></p>
+        </div>
+      </form>
+
+      <div class="audit-output">
+        <div id="verdict-banner" class="verdict-banner">
+          <div>
+            <span class="verdict-kicker">DETERMINISTIC VERDICT</span>
+            <h3 id="verdict-title">Loading…</h3>
+            <p id="verdict-subtitle"></p>
+          </div>
+          <div id="result-scores" class="scores-row"></div>
+        </div>
+
+        <p class="source-line"><strong>Source:</strong> <span id="result-source"></span></p>
+        <p class="disclaimer-line">
+          Screening reflects declared ingredient text only and never guarantees absence of cross-contamination.
+          Always inspect physical packaging and consult a qualified clinician for severe allergies.
+        </p>
+
+        <div class="audit-grid">
+          <div class="audit-col">
+            <h4>Allergen Findings</h4>
+            <div id="allergen-findings" class="findings-stack"></div>
+
+            <h4>Dietary Framework Findings</h4>
+            <div id="diet-findings" class="findings-stack"></div>
+          </div>
+          <div class="audit-col">
+            <h4>Risk Breakdown</h4>
+            <div id="audit-chart" class="audit-chart"></div>
+
+            <h4>Additive Advisories (E-Numbers)</h4>
+            <div id="additive-findings" class="findings-stack"></div>
+
+            <h4>Food Recall Notices</h4>
+            <div id="recall-findings" class="findings-stack"></div>
+          </div>
+        </div>
+
+        <details class="raw-label-box">
+          <summary>Inspect raw declared ingredients &amp; traces text</summary>
+          <p><strong>Ingredients:</strong> <span id="result-ingredients"></span></p>
+          <p><strong>Declared traces / advisories:</strong> <span id="result-traces"></span></p>
+        </details>
+      </div>
+    </section>
+
+    <section id="passports" class="panel" aria-labelledby="passports-heading">
+      <div class="panel-head">
+        <div>
+          <h2 id="passports-heading">3. SHA-256 Hash-Chained Safety Passport Ledger</h2>
+          <p class="panel-sub">Seal the current deterministic audit into a tamper-evident Web Crypto SHA-256 receipt chain (stored only in this browser tab).</p>
+        </div>
+        <div class="ledger-buttons">
+          <button id="verify-ledger-btn" type="button" class="btn-secondary">Verify SHA-256 Chain</button>
+          <button id="export-ledger-btn" type="button" class="btn-secondary">Export JSON</button>
+        </div>
+      </div>
+
+      <form id="passport-form" class="passport-form" novalidate>
+        <div class="field">
+          <label for="passport-holder-input">Holder / Household Label (required)</label>
+          <input id="passport-holder-input" type="text" maxlength="80" placeholder="e.g. Family Pantry or Wildan's Travel Kit">
+        </div>
+        <div class="field">
+          <label for="passport-note-input">Short Audit Note (optional)</label>
+          <input id="passport-note-input" type="text" maxlength="200" placeholder="e.g. Checked before school snack purchase">
+        </div>
+        <div class="passport-submit-wrap">
+          <button type="submit" class="btn-primary">Seal SHA-256 Passport</button>
+        </div>
+      </form>
+      <p id="passport-error" class="error-text" role="alert"></p>
+      <p id="ledger-verify-status" class="verify-status" role="status"></p>
+      <div id="passport-list" class="passport-list"></div>
+    </section>
+
+    <section id="assistant" class="panel assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">4. Ask OpenLabel Desk (Multi-Agent Browser Assistant)</h2>
+      <p>
+        Chat with our 2-agent Neuro SAN network (<code>openlabel_concierge</code> + <code>passport_sealer</code>) to audit
+        multiple products, update your local profile, seal a confirmed SHA-256 Safety Passport, or ask our linked peer
+        <a id="partner-recalled-link" href="https://chen931222.github.io/recalled/" target="_blank" rel="noopener noreferrer">Recalled?</a>
+        about baby and kids gear recalls after a consent card.
+      </p>
+      <p class="assistant-note">
+        Your chat messages and the page data the assistant reads go only to the LLM provider you choose in the settings below
+        (Mozilla Otari, OpenRouter, OpenAI, or any CORS-enabled OpenAI-compatible router). You confirm every irreversible action before it runs.
+      </p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the workbench directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+
+    <section id="embed" class="panel" aria-labelledby="embed-heading">
+      <div class="panel-head">
+        <div>
+          <h2 id="embed-heading">5. Open-Source Community Widget: <code>&lt;openlabel-badge&gt;</code></h2>
+          <p class="panel-sub">Any grocery shop, recipe blog, or cafeteria page can embed deterministic allergen &amp; dietary badges with two lines of HTML and zero API keys.</p>
+        </div>
+        <button id="copy-embed-btn" type="button" class="btn-secondary">Copy embed snippet</button>
+      </div>
+      <div class="embed-grid">
+        <div class="embed-preview-box">
+          <span class="sub-label">Live Web Component preview:</span>
+          <openlabel-badge id="live-badge-preview" barcode="3017620422003" allergens="peanuts,tree_nuts" diets="halal"></openlabel-badge>
+        </div>
+        <div class="embed-code-box">
+          <span class="sub-label">Drop-in HTML snippet:</span>
+          <pre><code id="embed-snippet"></code></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>
+        <strong>OpenLabel Desk</strong> · Built by Muhammad Wildan Habibie for the Open Agentic Web Challenge (Apache-2.0).
+      </p>
+      <p class="footer-links">
+        <a href="./agent-manifest.json">agent-manifest.json</a> ·
+        <a href="./openlabel_desk.network.json">openlabel_desk.network.json</a> ·
+        <a href="./bridge/action-bridge.html">action-bridge.html</a> ·
+        <a href="./links.json">links.json</a>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>
